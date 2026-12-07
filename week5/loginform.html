@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Employee Registration</title>
+</head>
+
+<body>
+  <h1>Employee Registration</h1>
+  <p>Please complete the form to register a new employee</p>
+  <hr />
+  <form>
+    <fieldset>
+      <legend>Personal Information</legend>
+      <label for="fname">First Name *</label><br>
+      <input type="text" id="fname" name="fname" required><br><br>
+      <label for="lname">Last Name *</label><br>
+      <input type="text" id="lname" name="lname" required><br><br>
+      <label for="dob">Date of Birth *</label><br>
+      <input type="date" id="dob" name="dob" required><br><br>
+      <label for="gender">Gender *</label><br>
+      <input type="radio" id="male" for="gender" value="male" required>
+      <label for="male">Male</label>
+      <input type="radio" id="female" for="gender" value="female" required>
+      <label for="female">Female</label>
+      <input type="radio" id="nonbinary" for="gender" value="nonbinary" required>
+      <label for="nonbinary">Non-Binary</label>
+    </fieldset>
+    <fieldset>
+      <legend>Contact Information</legend>
+      <label for="email">Email *</label><br>
+      <input type="email" id="email" name="email" required><br><br>
+      <label for="phone">Phone Number *</label><br>
+      <input type="text" pattern="[0-9]{10}" id="phone" name="phone" placeholder="10 digit phone number"
+        required><br><br>
+      <label for="address">Address</label><br>
+      <textarea id="address" name="address">
+        </textarea><br><br>
+      <label for="city">City</label><br>
+      <input type="text" id="city" name="city"><br><br>
+      <label for="zip">Zip Code</label><br>
+      <input type="text" id="zip" name="zip" pattern="[0-9]{5}">
+    </fieldset>
+    <fieldset>
+      <legend>Employment Information</legend>
+      <label for="emp-id">Employee ID *</label><br>
+      <input type="text" id="emp-id" name="emp-id" required><br><br>
+      <label for="department">Department *</label><br>
+      <select id="department" name="department" required>
+        <option value="hr">HR</option>
+        <option value="it">IT</option>
+        <option value="marketing">Marketing</option>
+        <option value="sales">Sales</option>
+      </select><br><br>
+      <label for="title">Job Title *</label><br>
+      <input type="text" id="title" name="title" required><br><br>
+      <label for="hire-date">Hire Date *</label><br>
+      <input type="date" id="hire-date" name="hire-date" required><br><br>
+      <label for="salary">Salary ($)</label><br>
+      <input type="text" id="salary" name="salary"><br><br>
+      <label for="emp-type">Employment Time *</label><br>
+      <select id="emp-type" name="emp-type" required>
+        <option value="parttime">Part-Time</option>
+        <option value="fulltime">Full-Time</option>
+        <option value="contractor">Contractor</option>
+      </select>
+    </fieldset>
+
+  </form>
+</body>
+
+</html>
