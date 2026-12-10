@@ -1,0 +1,19 @@
+body {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+#body {
+    flex: auto;
+    align-content: center;
+}
+
+#addItem, #clearItems {
+    border: 2px solid black;
+    border-radius: 10px;
+}
+
+.listItem {
+    padding: 2px;
+    border: 2px solid black;
+    border-radius: 10px;
+}

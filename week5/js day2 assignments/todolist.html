@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <link rel="stylesheet" type="text/css" href="todoStyles.css">
+</head>
+
+<body>
+    <div id="body">
+        <h1>To Do List</h1>
+
+        <div id="listForm">
+            <input type="text" id="listInput" name="listInput">
+            <button type="button" id="addItem" onclick="addItem()">Add Item</button>
+            <button type="button" id="clearItems" onclick="clearItems()">Clear Items</button>
+        </div>
+        <div id="list"></div>
+    </div>
+    <script>
+        let itemCount = 0;
+        let itemTextBox = document.getElementById("listInput");
+        let listEl = document.getElementById("list");
+
+        function addItem() {
+            if (itemTextBox.value === "") {
+                return;
+            }
+            let newItem = document.createElement("p");
+            let newItemContent = document.createTextNode(`${itemTextBox.value}`);
+            newItem.appendChild(newItemContent);
+            newItem.className = "listItem";
+            newItem.id = `listItem${itemCount + 1}`;
+            let completeButton = document.createElement("button");
+            completeButton.type = "button";
+            completeButton.className = "completeButton";
+            completeButton.id = `complete${itemCount + 1}`;
+            completeButton.onclick = () => markItem(completeButton.id);
+            completeButton.appendChild(document.createTextNode("Mark Complete"));
+
+            let deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "deleteButton";
+            deleteButton.id = `delete${itemCount + 1}`;
+            deleteButton.onclick = () => deleteItem(deleteButton.id);
+            deleteButton.appendChild(document.createTextNode("Delete Item"));
+
+            newItem.appendChild(completeButton);
+            newItem.appendChild(deleteButton);
+
+            listEl.appendChild(newItem);
+
+            itemCount++;
+            itemTextBox.value = "";
+        }
+
+        function markItem(clicked) {
+            let listItem = document.getElementById(clicked).parentElement;
+            listItem.style.color = "green";
+        }
+
+        function deleteItem(clicked) {
+            let listItem = document.getElementById(clicked).parentElement;
+            listEl.removeChild(listItem);
+            itemCount--;
+        }
+
+        function clearItems() {
+            listEl.innerHTML = '';
+            itemCount = 0;
+        }
+
+
+
+
+    </script>
+</body>
+
+</html>
